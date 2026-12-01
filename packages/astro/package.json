@@ -1,0 +1,59 @@
+{
+  "name": "@persislabs/falak-astro",
+  "version": "0.1.0",
+  "description": "Hisab & rukyat: waktu shalat, kalender Hijriah, hilal, posisi matahari & bulan, gerhana matahari",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./data": {
+      "import": {
+        "types": "./dist/data.d.ts",
+        "default": "./dist/data.js"
+      },
+      "require": {
+        "types": "./dist/data.d.cts",
+        "default": "./dist/data.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun --bun tsdown",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "astronomia": "^4.3.0"
+  },
+  "keywords": [
+    "hisab",
+    "rukyat",
+    "hilal",
+    "hijri",
+    "prayer-times",
+    "waktu-shalat",
+    "astronomy",
+    "solar-eclipse"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PersisLabs/falak-libs.git",
+    "directory": "packages/astro"
+  }
+}
