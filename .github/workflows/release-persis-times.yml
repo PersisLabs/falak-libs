@@ -45,7 +45,7 @@ jobs:
             echo "Tag ($TAG) tidak sama dengan package.json ($VER)"; exit 1
           fi
       - name: Verifikasi NPM_TOKEN
-        run: echo "Login npm sebagai: $(npm whoami)"
+        run: echo "Login npm sebagai $(npm whoami)"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       # prepublishOnly menjalankan typecheck + test + build.
