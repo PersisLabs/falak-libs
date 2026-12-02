@@ -33,6 +33,7 @@
   "type": "module",
   "sideEffects": false,
   "files": [
+    "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "dist"
