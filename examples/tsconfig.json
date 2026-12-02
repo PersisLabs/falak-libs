@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@persislabs/falak-astro": ["../packages/astro/src/index.ts"],
+      "@persislabs/persis-times": ["../packages/persis-times/src/index.ts"]
+    }
+  },
+  "include": ["*.ts", "../scripts/*.ts"]
+}
