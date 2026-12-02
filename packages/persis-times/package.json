@@ -2,7 +2,34 @@
   "name": "@persislabs/persis-times",
   "version": "0.1.0",
   "description": "Port TypeScript library hisab PERSIS TIMES: waktu salat, arah kiblat, kalender Hijriah, hisab awal bulan, visibilitas hilal, gerhana Bulan & Matahari (VSOP87D + ELPMPP02)",
-  "private": true,
+  "keywords": [
+    "persis",
+    "hisab",
+    "rukyat",
+    "hilal",
+    "hijri",
+    "prayer-times",
+    "waktu-salat",
+    "qibla",
+    "eclipse",
+    "vsop87",
+    "elpmpp02",
+    "waktu-shalat",
+    "kiblat",
+    "kalender-hijriah",
+    "islamic",
+    "typescript"
+  ],
+  "homepage": "https://github.com/PersisLabs/falak-libs/tree/main/packages/persis-times#readme",
+  "bugs": {
+    "url": "https://github.com/PersisLabs/falak-libs/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PersisLabs/falak-libs.git",
+    "directory": "packages/persis-times"
+  },
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -26,29 +53,19 @@
     },
     "./package.json": "./package.json"
   },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "bun --bun tsdown",
     "typecheck": "tsc --noEmit -p .",
     "convert-data": "bun scripts/convert-data.ts",
-    "fixtures": "cd tools/parity && dart pub get && for f in bin/gen_*.dart; do dart run $f ../../test/fixtures || exit 1; done"
-  },
-  "keywords": [
-    "persis",
-    "hisab",
-    "rukyat",
-    "hilal",
-    "hijri",
-    "prayer-times",
-    "waktu-salat",
-    "qibla",
-    "eclipse",
-    "vsop87",
-    "elpmpp02"
-  ],
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/PersisLabs/falak-libs.git",
-    "directory": "packages/persis-times"
+    "fixtures": "cd tools/parity && dart pub get && for f in bin/gen_*.dart; do dart run $f ../../test/fixtures || exit 1; done",
+    "test": "bun test",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build"
   }
 }

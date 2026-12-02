@@ -15,6 +15,26 @@ sama persis** dengan aplikasi Android/iOS Flutter-nya:
 
 Tanpa dependency runtime. Bisa dipakai di browser, Node, Bun, Deno, dan worker. Tersedia ESM, CJS, dan `.d.ts`.
 
+## Instalasi
+
+```bash
+npm install @persislabs/persis-times
+pnpm add @persislabs/persis-times
+yarn add @persislabs/persis-times
+bun add @persislabs/persis-times
+deno add npm:@persislabs/persis-times
+```
+
+Tanpa bundler, langsung dari CDN:
+
+```html
+<script type="module">
+  import {SalatService, PrayerMethod} from "https://cdn.jsdelivr.net/npm/@persislabs/persis-times/+esm";
+</script>
+```
+
+Butuh Node.js 18 ke atas, atau browser modern (ES2022).
+
 ## Akurasi: identik dengan versi Dart
 
 Setiap modul diuji paritas terhadap package Dart asli. Fixture JSON dihasilkan dengan menjalankan `persis_times`
@@ -149,6 +169,17 @@ bun run fixtures          # regenerasi fixture (butuh Dart SDK): jalankan tiap t
 
 Panduan port & semantik angka Dart vs JS ada di [PORTING.md](PORTING.md). Kejanggalan di kode Dart sengaja
 **dipertahankan** demi paritas, dan ditandai `// CATATAN:` di sumber.
+
+### Rilis ke npm
+
+Satu kali publish ke registry npm sudah cukup: npm, pnpm, yarn, dan bun semuanya memasang dari registry yang sama.
+
+1. Naikkan `version` di `package.json` (semver), lalu commit.
+2. Push tag: `git tag persis-times-v<versi> && git push origin persis-times-v<versi>`.
+3. Workflow `.github/workflows/release-persis-times.yml` akan mencocokkan tag dengan versi, menjalankan typecheck,
+   test, dan build (`prepublishOnly`), lalu `npm publish --provenance`. Workflow ini butuh secret repo `NPM_TOKEN`.
+
+Publish manual dari mesin lokal: `npm login`, lalu `npm publish` di folder ini (`bun publish` juga bisa).
 
 ## Lisensi
 
