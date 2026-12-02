@@ -8,7 +8,7 @@
   "scripts": {
     "build": "bun run --filter './packages/*' build",
     "typecheck": "bun run --filter './packages/*' typecheck && tsc --noEmit -p examples",
-    "test": "bun test",
+    "test": "bun run --cwd packages/persis-times fixtures:fetch && bun test",
     "examples": "bun scripts/readme-examples.ts"
   },
   "devDependencies": {

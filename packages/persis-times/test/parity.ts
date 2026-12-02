@@ -1,16 +1,24 @@
 /**
  * Helper uji paritas: membandingkan hasil port TS dengan fixture JSON yang
- * dihasilkan package Dart `persis_times` asli (lihat tools/parity/bin/gen_*.dart).
+ * dihasilkan package Dart `persis_times` asli. Fixture & generatornya ada di repo
+ * https://github.com/PersisLabs/persis-times-fixtures (versi dipin di test/fixtures.lock.json).
  */
 import {expect} from "bun:test";
-import {readFileSync} from "node:fs";
+import {existsSync, readFileSync} from "node:fs";
 import {join} from "node:path";
 
 export type Case = {fn: string; args: unknown[]; result: unknown};
 
-/** Muat `test/fixtures/<area>.json`. */
+/** Folder fixture: $PERSIS_TIMES_FIXTURES bila diset, selain itu test/fixtures (diisi `bun run fixtures:fetch`). */
+const FIXTURE_DIR = process.env.PERSIS_TIMES_FIXTURES ?? join(import.meta.dir, "fixtures");
+
+/** Muat `<area>.json` dari folder fixture. */
 export function loadFixture(area: string): Case[] {
-  return JSON.parse(readFileSync(join(import.meta.dir, "fixtures", `${area}.json`), "utf8"));
+  const file = join(FIXTURE_DIR, `${area}.json`);
+  if (!existsSync(file)) {
+    throw new Error(`Fixture ${file} tidak ada. Jalankan: bun run --cwd packages/persis-times fixtures:fetch`);
+  }
+  return JSON.parse(readFileSync(file, "utf8"));
 }
 
 /**

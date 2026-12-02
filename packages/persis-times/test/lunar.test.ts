@@ -10,7 +10,7 @@ import type {LunarEclipseLocalSummary} from "../src/model/lunar-eclipse/lunar-ec
 import {LunarEclipseService} from "../src/service/lunar-eclipse-service";
 import {runParity} from "./parity";
 
-// Serialisasi eksplisit, cermin dari tools/parity/bin/gen_lunar.dart (undefined → null).
+// Serialisasi eksplisit, cermin dari generator/bin/gen_lunar.dart di repo persis-times-fixtures (undefined → null).
 const n = <T>(v: T | null | undefined): T | null => (v === undefined ? null : v);
 
 const serBody = (b: EclipseEphemerisBody | null | undefined) =>

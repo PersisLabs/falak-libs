@@ -56,10 +56,14 @@ Jangan memperbaiki bug Dart — paritas lebih penting; catat kejanggalan sebagai
 
 ## Uji paritas
 
-1. Generator fixture Dart: `tools/parity/bin/gen_<area>.dart` (pakai helper `kase()` dan `writeFixture()` dari
-   `tools/parity/lib/fixture.dart`). Model Dart tidak punya `toJson`, jadi serialisasi field **eksplisit** ke `Map`.
-   Jalankan: `cd tools/parity && dart run bin/gen_<area>.dart` → `test/fixtures/<area>.json`.
-   Jaga ukuran fixture < ~1,5 MB.
+1. Fixture & generator Dart ada di repo terpisah
+   [PersisLabs/persis-times-fixtures](https://github.com/PersisLabs/persis-times-fixtures) (dipakai bersama semua
+   port bahasa lain). Generatornya `generator/bin/gen_<area>.dart`, memakai helper `kase()` dan `writeFixture()`.
+   Model Dart tidak punya `toJson`, jadi serialisasi field **eksplisit** ke `Map`. Jaga ukuran fixture < ~1,5 MB.
+   Versi yang dipakai di sini dipin di `test/fixtures.lock.json`; `bun run fixtures:fetch` mengunduh dan
+   memverifikasi sha256-nya ke `test/fixtures/`.
+   Saat menambah kasus: ubah generator di repo fixture, jalankan `./generate.sh`, lalu uji di sini dengan
+   `PERSIS_TIMES_FIXTURES=<repo-fixture>/fixtures bun test`. Setelah fixture dirilis, perbarui lockfile.
 2. Test TS: `test/<area>.test.ts` memakai `runParity(area, dispatch)` dari `test/parity.ts`
    (bandingkan rekursif; angka dengan toleransi relatif 1e-9; string harus sama persis).
 3. `bun test test/<area>.test.ts` harus lolos. Contoh lengkap: `gen_base.dart` + `test/base.test.ts`.

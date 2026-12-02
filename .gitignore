@@ -4,3 +4,6 @@ dist/
 .DS_Store
 .idea/
 .env*
+
+# Fixture paritas persis-times diunduh oleh `bun run fixtures:fetch`
+packages/persis-times/test/fixtures/

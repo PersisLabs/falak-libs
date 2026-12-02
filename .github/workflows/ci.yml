@@ -15,5 +15,5 @@ jobs:
           bun-version: 1.3.13
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
-      - run: bun test
+      - run: bun run test # unduh fixture paritas persis-times, lalu bun test
       - run: bun run build

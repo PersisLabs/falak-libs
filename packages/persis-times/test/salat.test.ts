@@ -11,7 +11,7 @@ import {SalatService} from "../src/service/salat-service";
 import {SunService} from "../src/service/sun-service";
 import {runParity} from "./parity";
 
-// Serialisasi eksplisit, sama dengan tools/parity/bin/gen_salat.dart.
+// Serialisasi eksplisit, sama dengan generator/bin/gen_salat.dart di repo persis-times-fixtures.
 const pmJson = (p: PrayerMethod | null) =>
   p === null
     ? {null: true}

@@ -5,7 +5,7 @@ import type {SolarBesselianResult} from "../src/model/solar-eclipse/solar-bessel
 import {SolarEclipseService} from "../src/service/solar-eclipse-service";
 import {markDegenerate, runParity} from "./parity";
 
-// Daftar field model, sama dengan serialisasi eksplisit di tools/parity/bin/gen_solar.dart.
+// Daftar field model, sama dengan serialisasi eksplisit di generator/bin/gen_solar.dart (repo persis-times-fixtures).
 const GLOBAL_KEYS = [
   "ada", "keterangan", "besselian", "p1TD", "u1TD", "c1TD", "u2TD", "p2TD", "mxTD", "p3TD", "u3TD", "c2TD",
   "u4TD", "p4TD", "p1UT", "u1UT", "c1UT", "u2UT", "p2UT", "mxUT", "p3UT", "u3UT", "c2UT", "u4UT", "p4UT",

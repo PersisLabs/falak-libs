@@ -38,8 +38,8 @@ Butuh Node.js 18 ke atas, atau browser modern (ES2022).
 ## Akurasi: identik dengan versi Dart
 
 Setiap modul diuji paritas terhadap package Dart asli. Fixture JSON dihasilkan dengan menjalankan `persis_times`
-1.0.47 di Dart (`tools/parity`), lalu output TypeScript dibandingkan kasus per kasus. Total lebih dari 15.000
-kasus, dan untuk modul astronomi inti hasilnya **identik bit per bit**.
+1.0.47 di Dart (repo [persis-times-fixtures](https://github.com/PersisLabs/persis-times-fixtures), dipakai bersama
+port bahasa lain), lalu output TypeScript dibandingkan kasus per kasus. Total 16.073 kasus, dan untuk modul astronomi inti hasilnya **identik bit per bit**.
 
 ## Konvensi
 
@@ -636,12 +636,15 @@ gerhana) di **Web Worker**.
 ## Pengembangan
 
 ```bash
-bun test                  # uji paritas (pakai fixture yang sudah di-commit)
+bun run test              # unduh fixture paritas (dipin di test/fixtures.lock.json) lalu jalankan test
 bun run build             # tsdown → dist/ (ESM + CJS + d.ts)
 bun run convert-data      # regenerasi src/data dari package Dart di ~/.pub-cache
 bun run examples          # jalankan examples/ & perbarui blok contoh di README
-bun run fixtures          # regenerasi fixture (butuh Dart SDK): jalankan tiap tools/parity/bin/gen_*.dart
+bun run fixtures:fetch    # hanya unduh fixture ke test/fixtures/ (--force untuk unduh ulang)
 ```
+
+Fixture dan generator Dart-nya ada di [PersisLabs/persis-times-fixtures](https://github.com/PersisLabs/persis-times-fixtures).
+Untuk menguji dengan fixture lokal, set `PERSIS_TIMES_FIXTURES=<folder>`.
 
 Panduan port & semantik angka Dart vs JS ada di [PORTING.md](PORTING.md). Kejanggalan di kode Dart sengaja
 **dipertahankan** demi paritas, dan ditandai `// CATATAN:` di sumber.
