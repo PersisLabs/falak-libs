@@ -65,6 +65,24 @@ export function assertClose(actual: unknown, expected: unknown, path = "$", tol 
 }
 
 /**
+ * Ganti nilai di bawah key `key` (rekursif) dengan penanda bila `isDegenerate(nilai)`.
+ * Untuk besaran yang tidak terdefinisi secara fisik dan sangat sensitif terhadap selisih 1 ULP `libm`
+ * antar sistem operasi (Bun/JavaScriptCore memakai libm sistem, sama seperti Dart).
+ */
+export function markDegenerate(key: string, isDegenerate: (v: number) => boolean, marker = "TIDAK_TERDEFINISI") {
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object") {
+      return Object.fromEntries(
+        Object.entries(v).map(([k, x]) => [k, k === key && typeof x === "number" && isDegenerate(x) ? marker : walk(x)]),
+      );
+    }
+    return v;
+  };
+  return walk;
+}
+
+/**
  * Jalankan semua kasus fixture `area` lewat `dispatch` (fn + args → hasil TS).
  * Melaporkan semua kegagalan sekaligus.
  */
@@ -72,6 +90,7 @@ export function runParity(
   area: string,
   dispatch: (fn: string, args: any[]) => unknown,
   tol = REL_TOL,
+  {canonical}: {canonical?: (v: unknown) => unknown} = {},
 ): void {
   const failures: string[] = [];
   const cases = loadFixture(area);
@@ -83,6 +102,10 @@ export function runParity(
       } catch (e) {
         actual = {error: (e as Error).constructor.name};
         if (!(c.result && typeof c.result === "object" && "error" in (c.result as object))) throw e;
+      }
+      if (canonical) {
+        actual = canonical(norm(actual));
+        c.result = canonical(c.result);
       }
       assertClose(actual, c.result, `${c.fn}(${JSON.stringify(c.args)})`, tol);
     } catch (e) {

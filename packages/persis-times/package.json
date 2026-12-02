@@ -66,6 +66,7 @@
     "convert-data": "bun scripts/convert-data.ts",
     "fixtures": "cd tools/parity && dart pub get && for f in bin/gen_*.dart; do dart run $f ../../test/fixtures || exit 1; done",
     "test": "bun test",
-    "prepublishOnly": "bun run typecheck && bun test && bun run build"
+    "prepublishOnly": "bun run typecheck && bun test && bun run build",
+    "examples": "bun scripts/examples.ts"
   }
 }

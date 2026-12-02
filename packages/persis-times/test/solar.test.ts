@@ -3,7 +3,7 @@ import {test} from "bun:test";
 import {TimeScale} from "../src/core/astronomy/time-scale";
 import type {SolarBesselianResult} from "../src/model/solar-eclipse/solar-besselian-result";
 import {SolarEclipseService} from "../src/service/solar-eclipse-service";
-import {runParity} from "./parity";
+import {markDegenerate, runParity} from "./parity";
 
 // Daftar field model, sama dengan serialisasi eksplisit di tools/parity/bin/gen_solar.dart.
 const GLOBAL_KEYS = [
@@ -108,5 +108,10 @@ test("paritas SolarEclipseService (gerhana Matahari) dengan Dart", () => {
       default:
         throw new Error(`fn tidak dikenal: ${fn}`);
     }
+  }, undefined, {
+    // Gerhana non-sentral (mis. cincin non-sentral 29 April 2014): sumbu bayangan tidak mengenai Bumi,
+    // sehingga `lebar` jalur tidak terdefinisi dan Dart menghasilkan angka ~1e17–1e18 dari pembagian
+    // mendekati nol. Nilainya berbeda antara libm macOS dan Linux, jadi dibandingkan sebagai penanda saja.
+    canonical: markDegenerate("lebar", (v) => Math.abs(v) > 1e5),
   });
 }, 300_000);
