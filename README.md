@@ -5,6 +5,7 @@ Monorepo library JavaScript/TypeScript untuk hisab & rukyat, dipakai oleh aplika
 | Package | Isi |
 |---|---|
 | [`@persislabs/falak-astro`](packages/astro) | Waktu shalat, kalender Hijriah & kriteria hilal, posisi matahari/bulan, gerhana matahari, konversi Julian Day |
+| [`@persislabs/persis-times`](packages/persis-times) | Port TS library hisab PERSIS TIMES (VSOP87D + ELPMPP02): waktu salat, kiblat & rashdul kiblat, kalender Hijriah (MABIMS/WH/UQ/KHGT), hisab awal bulan, peta visibilitas hilal, gerhana Bulan & Matahari, kriteria Odeh/Yallop/Kastner |
 
 ## Development
 

@@ -17,11 +17,17 @@
         "astronomia": "^4.3.0",
       },
     },
+    "packages/persis-times": {
+      "name": "@persislabs/persis-times",
+      "version": "0.1.0",
+    },
   },
   "packages": {
     "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
 
     "@persislabs/falak-astro": ["@persislabs/falak-astro@workspace:packages/astro"],
+
+    "@persislabs/persis-times": ["@persislabs/persis-times@workspace:packages/persis-times"],
 
     "@quansync/fs": ["@quansync/fs@1.1.0", "", { "dependencies": { "quansync": "^1.0.0" } }, "sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg=="],
 
