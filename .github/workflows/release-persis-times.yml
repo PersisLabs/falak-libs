@@ -3,10 +3,17 @@ name: Release @persislabs/persis-times
 # Rilis: naikkan "version" di packages/persis-times/package.json, commit, lalu
 #   git tag persis-times-v<versi> && git push origin persis-times-v<versi>
 # Butuh secret repo NPM_TOKEN (npm "Automation"/granular token dengan izin publish ke scope @persislabs).
+# Uji tanpa menerbitkan: gh workflow run release-persis-times.yml (dry_run default true).
 
 on:
   push:
     tags: ["persis-times-v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Hanya uji (npm whoami + npm publish --dry-run), tidak menerbitkan"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -30,13 +37,19 @@ jobs:
       - run: bun install --frozen-lockfile
         working-directory: .
       - name: Cocokkan tag dengan versi package.json
+        if: github.event_name == 'push'
         run: |
           TAG="${GITHUB_REF_NAME#persis-times-v}"
           VER="$(node -p "require('./package.json').version")"
           if [ "$TAG" != "$VER" ]; then
             echo "Tag ($TAG) tidak sama dengan package.json ($VER)"; exit 1
           fi
+      - name: Verifikasi NPM_TOKEN
+        run: echo "Login npm sebagai: $(npm whoami)"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       # prepublishOnly menjalankan typecheck + test + build.
-      - run: npm publish --provenance --access public
+      - name: Publish
+        run: npm publish --provenance --access public ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

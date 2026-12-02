@@ -27,7 +27,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PersisLabs/falak-libs.git",
+    "url": "git+https://github.com/PersisLabs/falak-libs.git",
     "directory": "packages/persis-times"
   },
   "type": "module",
