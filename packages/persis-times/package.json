@@ -1,6 +1,6 @@
 {
   "name": "@persislabs/persis-times",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Port TypeScript library hisab PERSIS TIMES: waktu salat, arah kiblat, kalender Hijriah, hisab awal bulan, visibilitas hilal, gerhana Bulan & Matahari (VSOP87D + ELPMPP02)",
   "keywords": [
     "persis",

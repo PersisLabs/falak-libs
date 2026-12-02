@@ -3,6 +3,14 @@
 Semua perubahan penting pada `@persislabs/persis-times` dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [0.1.1] - 2026-12-02
+
+### Diperbaiki
+
+- Build sekarang *unbundle* (satu file per modul), sehingga bundler pemakai bisa membuang modul yang tidak
+  dipakai. Aplikasi yang hanya memakai `WaktuSalat` turun dari ±4,8 MB menjadi ±150 KB (gzip ±47 KB).
+  API dan hasil perhitungan tidak berubah.
+
 ## [0.1.0] - 2026-12-02
 
 Rilis pertama. Port TypeScript 1:1 dari library Dart [`persis_times`](https://pub.dev/packages/persis_times) v1.0.47,
@@ -41,4 +49,5 @@ Dart sengaja dipertahankan demi paritas dan ditandai `// CATATAN:` di kode sumbe
 - Untuk gerhana Matahari non-sentral, nilai `lebar` jalur bisa sangat besar dan tak bermakna (bayangan tidak
   mengenai Bumi); perlakukan nilai di atas ±1e5 km sebagai tidak terdefinisi.
 
+[0.1.1]: https://github.com/PersisLabs/falak-libs/releases/tag/persis-times-v0.1.1
 [0.1.0]: https://github.com/PersisLabs/falak-libs/releases/tag/persis-times-v0.1.0
