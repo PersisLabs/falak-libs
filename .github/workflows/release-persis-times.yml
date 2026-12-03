@@ -2,7 +2,9 @@ name: Release @persislabs/persis-times
 
 # Rilis: naikkan "version" di packages/persis-times/package.json, commit, lalu
 #   git tag persis-times-v<versi> && git push origin persis-times-v<versi>
-# Butuh secret repo NPM_TOKEN (npm "Automation"/granular token dengan izin publish ke scope @persislabs).
+# Autentikasi: trusted publishing (OIDC GitHub Actions, npm CLI >= 11.5.1). Selama trusted publisher belum diatur di
+# npmjs.com, npm otomatis jatuh ke secret NPM_TOKEN. Setelah rilis lewat OIDC berhasil, hapus NODE_AUTH_TOKEN di
+# bawah dan secret NPM_TOKEN (lihat issue #9).
 # Uji tanpa menerbitkan: gh workflow run release-persis-times.yml (dry_run default true).
 
 on:
@@ -11,13 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Hanya uji (npm whoami + npm publish --dry-run), tidak menerbitkan"
+        description: "Hanya uji (npm publish --dry-run), tidak menerbitkan"
         type: boolean
         default: true
 
 permissions:
   contents: read
-  id-token: write # npm provenance (OIDC)
+  id-token: write # trusted publishing + provenance (OIDC)
 
 jobs:
   publish:
@@ -32,8 +34,11 @@ jobs:
           bun-version: 1.3.13
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
+      - name: npm CLI >= 11.5.1 (syarat trusted publishing)
+        run: npm install -g npm@^11.5.1 && npm --version
+        working-directory: .
       - run: bun install --frozen-lockfile
         working-directory: .
       - name: Cocokkan tag dengan versi package.json
@@ -44,12 +49,9 @@ jobs:
           if [ "$TAG" != "$VER" ]; then
             echo "Tag ($TAG) tidak sama dengan package.json ($VER)"; exit 1
           fi
-      - name: Verifikasi NPM_TOKEN
-        run: echo "Login npm sebagai $(npm whoami)"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       # prepublishOnly menjalankan typecheck + test + build.
       - name: Publish
         run: npm publish --provenance --access public ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
         env:
+          # Cadangan sementara; npm memakai OIDC lebih dulu bila trusted publisher sudah diatur.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
