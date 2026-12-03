@@ -20,6 +20,7 @@ Port bahasa lain:
 - PHP [`persislabs/persis-times`](https://github.com/PersisLabs/persis-times-php)
 - Java/Kotlin [`io.github.persislabs:persis-times`](https://github.com/PersisLabs/persis-times-java)
 - Go [`github.com/PersisLabs/persis-times-go`](https://github.com/PersisLabs/persis-times-go)
+- Rust [`persis-times`](https://github.com/PersisLabs/persis-times-rust)
 
 ## Instalasi
 
