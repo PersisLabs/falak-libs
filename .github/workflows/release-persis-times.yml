@@ -51,7 +51,20 @@ jobs:
           fi
       # prepublishOnly menjalankan typecheck + test + build.
       - name: Publish
-        run: npm publish --provenance --access public ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            VER="$(node -p "require('./package.json').version")"
+            # npm 11 menolak --dry-run untuk versi yang sudah terbit; uji tetap jalan lewat prepublishOnly + npm pack.
+            if npm view "@persislabs/persis-times@$VER" version >/dev/null 2>&1; then
+              echo "Versi $VER sudah terbit; uji isi paket dengan npm pack --dry-run."
+              npm run prepublishOnly && npm pack --dry-run
+              exit 0
+            fi
+            npm publish --provenance --access public --dry-run
+          else
+            npm publish --provenance --access public
+          fi
         env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           # Cadangan sementara; npm memakai OIDC lebih dulu bila trusted publisher sudah diatur.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
