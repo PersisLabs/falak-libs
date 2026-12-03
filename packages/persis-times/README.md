@@ -15,6 +15,12 @@ sama persis** dengan aplikasi Android/iOS Flutter-nya:
 
 Tanpa dependency runtime. Bisa dipakai di browser, Node, Bun, Deno, dan worker. Tersedia ESM, CJS, dan `.d.ts`.
 
+Port bahasa lain:
+
+- PHP [`persislabs/persis-times`](https://github.com/PersisLabs/persis-times-php)
+- Java/Kotlin [`io.github.persislabs:persis-times`](https://github.com/PersisLabs/persis-times-java)
+- Go [`github.com/PersisLabs/persis-times-go`](https://github.com/PersisLabs/persis-times-go)
+
 ## Instalasi
 
 ```bash
