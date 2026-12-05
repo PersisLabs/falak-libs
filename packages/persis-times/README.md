@@ -64,6 +64,7 @@ DynamicalTime.setModel("koreksi");
 PrayerMethod.islamicSocietyNorthAmerica15; // ISNA −15°/−15° (entri bawaan tetap −18°/−18°)
 new ArahKiblat().jarakQiblatSphericalRataRata(106.8456, -6.2088); // jari-jari rata-rata 6.371,0088 km
 // HisabAwalBulanService.hitung({..., koreksiTrue: true}): longitudeTrue Bulan bernilai geometris
+// QiblaService.getRashdulBulanRange({..., koreksi: true}): rashdul Bulan pada kulminasi atas (bawaan: bawah)
 ```
 
 ## Konvensi

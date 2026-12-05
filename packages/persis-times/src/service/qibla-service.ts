@@ -144,15 +144,18 @@ export class QiblaService {
     tahunAwal,
     tahunAkhir,
     tmZn,
+    koreksi = false,
   }: {
     tahunAwal: number;
     tahunAkhir: number;
     tmZn: number;
+    /** `true` = kulminasi atas (lihat `ArahKiblat.rashdulQiblatBulan`); bawaan identik dengan Dart. */
+    koreksi?: boolean;
   }): QiblaMoonYearlyResult {
     const results: QiblaMoonYearlyEvent[] = [];
 
     for (let tahun = tahunAwal; tahun <= tahunAkhir; tahun++) {
-      const events = this._aq.rashdulQiblatBulan(tahun, tmZn);
+      const events = this._aq.rashdulQiblatBulan(tahun, tmZn, {koreksi});
 
       results.push({tahun, events});
     }

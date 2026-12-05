@@ -406,7 +406,17 @@ export class ArahKiblat {
    * Rashdul kiblat Bulan sepanjang tahun `tahun`: hari-hari ketika deklinasi Bulan saat transit di Makkah
    * berselisih ≤ 0,5° dari lintang Ka'bah.
    */
-  rashdulQiblatBulan(tahun: number, tmZn: number): QiblaEventResult[] {
+  /**
+   * Rashdul kiblat Bulan: Bulan berkulminasi di Makkah dengan deklinasi ≤ 0,5° dari lintang Ka'bah.
+   *
+   * Bawaan (identik dengan Dart): `jdTransit` kurang 0,5 hari, sehingga waktu dan deklinasi diambil 12 jam
+   * terlalu awal (sudut waktu Bulan di Makkah ±180°, kulminasi bawah). `{koreksi: true}` mencari kulminasi
+   * atas langsung dari sudut waktu Bulan (iterasi Newton), satu kejadian per kulminasi dalam tahun itu.
+   */
+  rashdulQiblatBulan(tahun: number, tmZn: number, {koreksi = false}: {koreksi?: boolean} = {}): QiblaEventResult[] {
+    if (koreksi) {
+      return this.rashdulQiblatBulanKoreksi(tahun, tmZn);
+    }
     const latK = 21.0 + 25.0 / 60.0 + 21.02 / 3600.0;
     const lonK = 39.0 + 49.0 / 60.0 + 34.27 / 3600.0;
     const tzK = 3.0;
@@ -445,5 +455,35 @@ export class ArahKiblat {
     }
 
     return results;
+  }
+
+  /** Kulminasi atas Bulan di Makkah sepanjang `tahun` (UT) yang deklinasinya ≤ 0,5° dari lintang Ka'bah. */
+  private rashdulQiblatBulanKoreksi(tahun: number, tmZn: number): QiblaEventResult[] {
+    const latK = 21.0 + 25.0 / 60.0 + 21.02 / 3600.0;
+    const lonK = 39.0 + 49.0 / 60.0 + 34.27 / 3600.0;
+    const lhaRate = 347.81; // laju rata-rata sudut waktu Bulan (°/hari)
+    const wrap180 = (v: number) => ((((v + 180) % 360) + 360) % 360) - 180;
+    const lha = (jd: number) => wrap180(this.mn.moonGeocentricGreenwichHourAngle(jd, this.dynamicalTime.deltaT(jd)) + lonK);
+
+    const start = this.julianDay.kmjd(1, 1, tahun, 0, 0);
+    const end = this.julianDay.kmjd(1, 1, tahun + 1, 0, 0);
+    const results: QiblaEventResult[] = [];
+    // Langkah 1 hari < 1 hari Bulan (24j 50m), jadi tidak ada kulminasi yang terlewat; duplikat dibuang.
+    for (let jd0 = start; jd0 < end; jd0 += 1) {
+      let jd = jd0 - lha(jd0) / lhaRate;
+      for (let i = 0; i < 4; i++) {
+        jd -= lha(jd) / lhaRate;
+      }
+      if (jd < start || jd >= end || results.some((e) => Math.abs(e.jd - jd) < 0.5)) {
+        continue;
+      }
+      const dm = this.mn.moonGeocentricDeclination(jd, this.dynamicalTime.deltaT(jd));
+      const selisih = Math.abs(dm - latK);
+      if (selisih <= 0.5) {
+        const jamDes = Number.parseFloat(this.julianDay.jdkm(jd, tmZn, "JAM DES"));
+        results.push({jd, jamDes, tinggi: 90.0 - selisih, deklinasi: dm});
+      }
+    }
+    return results.sort((a, b) => a.jd - b.jd);
   }
 }

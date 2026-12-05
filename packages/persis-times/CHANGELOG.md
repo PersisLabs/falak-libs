@@ -3,6 +3,15 @@
 Semua perubahan penting pada `@persislabs/persis-times` dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [0.3.0] - 2026-12-05
+
+### Ditambahkan
+
+- Opsi `{koreksi: true}` di `ArahKiblat.rashdulQiblatBulan(tahun, tmZn, opsi)` dan
+  `QiblaService.getRashdulBulanRange({..., koreksi})`: rashdul kiblat Bulan pada kulminasi atas. Versi Dart
+  (bawaan, tidak berubah) menghitung `jdTransit` 0,5 hari terlalu awal, sehingga waktu dan deklinasinya milik
+  kulminasi bawah (sudut waktu Bulan di Makkah ±180°).
+
 ## [0.2.0] - 2026-12-05
 
 Perilaku bawaan **tidak berubah** (tetap identik dengan Dart `persis_times` 1.0.47). Ditambahkan opsi koreksi

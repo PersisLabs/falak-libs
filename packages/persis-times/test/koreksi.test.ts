@@ -4,7 +4,17 @@
  */
 import {afterEach, expect, test} from "bun:test";
 
-import {ArahKiblat, CalendarService, DynamicalTime, HisabAwalBulanService, JulianDay, PrayerMethod, R_RATA_RATA_KM} from "../src/index";
+import {
+  ArahKiblat,
+  CalendarService,
+  DynamicalTime,
+  HisabAwalBulanService,
+  JulianDay,
+  MoonFunction,
+  PrayerMethod,
+  QiblaService,
+  R_RATA_RATA_KM,
+} from "../src/index";
 
 const jd = new JulianDay();
 const dt = new DynamicalTime();
@@ -85,3 +95,26 @@ test("kiblat: jarak spherical dengan jari-jari rata-rata", () => {
   const vincenty = ak.arahQiblaVincenty(106.8456, -6.2088, "Dist") / 1000;
   expect(Math.abs(ak.jarakQiblatSphericalRataRata(106.8456, -6.2088) - vincenty)).toBeLessThan(Math.abs(eq - vincenty));
 });
+
+test("rashdul kiblat Bulan: koreksi = kulminasi atas, bawaan = kulminasi bawah (seperti Dart)", () => {
+  const ak = new ArahKiblat();
+  const mo = new MoonFunction();
+  const lonK = 39.0 + 49.0 / 60.0 + 34.27 / 3600.0;
+  const lha = (t: number) => {
+    const v = (((mo.moonGeocentricGreenwichHourAngle(t, dt.deltaT(t)) + lonK) % 360) + 360) % 360;
+    return v > 180 ? v - 360 : v;
+  };
+  const fix = ak.rashdulQiblatBulan(2026, 7, {koreksi: true});
+  const dart = ak.rashdulQiblatBulan(2026, 7);
+  expect(fix.length).toBe(5);
+  for (const e of fix) {
+    expect(Math.abs(lha(e.jd))).toBeLessThan(1e-3);
+    expect(Math.abs(e.deklinasi - 21.4225)).toBeLessThanOrEqual(0.5);
+  }
+  for (const e of dart) {
+    expect(Math.abs(lha(e.jd))).toBeGreaterThan(160);
+  }
+  // Lewat QiblaService.
+  const r = new QiblaService().getRashdulBulanRange({tahunAwal: 2026, tahunAkhir: 2026, tmZn: 7, koreksi: true});
+  expect(r.data[0]!.events.map((e) => e.jd)).toEqual(fix.map((e) => e.jd));
+}, 60_000);
