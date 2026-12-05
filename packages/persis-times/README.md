@@ -49,6 +49,23 @@ Setiap modul diuji paritas terhadap package Dart asli. Fixture JSON dihasilkan d
 1.0.47 di Dart (repo [persis-times-fixtures](https://github.com/PersisLabs/persis-times-fixtures), dipakai bersama
 port bahasa lain), lalu output TypeScript dibandingkan kasus per kasus. Total 16.073 kasus, dan untuk modul astronomi inti hasilnya **identik bit per bit**.
 
+### Opsi koreksi (opt-in)
+
+Beberapa perilaku Dart 1.0.47 menyimpang dari rujukan ([#21](https://github.com/PersisLabs/falak-libs/issues/21)).
+Bawaannya dibiarkan identik dengan aplikasi PERSIS TIMES; koreksinya bisa dipilih:
+
+```ts
+import {ArahKiblat, DynamicalTime, PrayerMethod} from "@persislabs/persis-times";
+
+// ΔT dengan koefisien NASA yang benar + observasi IERS. Berlaku untuk seluruh library
+// (kalender, hisab, gerhana). Memperbaiki panjang bulan tidak wajar di 1246–1276 H.
+DynamicalTime.setModel("koreksi");
+
+PrayerMethod.islamicSocietyNorthAmerica15; // ISNA −15°/−15° (entri bawaan tetap −18°/−18°)
+new ArahKiblat().jarakQiblatSphericalRataRata(106.8456, -6.2088); // jari-jari rata-rata 6.371,0088 km
+// HisabAwalBulanService.hitung({..., koreksiTrue: true}): longitudeTrue Bulan bernilai geometris
+```
+
 ## Konvensi
 
 - Bujur **timur positif**, lintang **utara positif**, dalam derajat desimal.

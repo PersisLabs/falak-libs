@@ -28,6 +28,7 @@ export class HisabAwalBulanService {
     temp,
     tbhHari,
     optKriteria,
+    koreksiTrue = false,
   }: {
     blnH: number;
     thnH: number;
@@ -39,6 +40,11 @@ export class HisabAwalBulanService {
     temp: number;
     tbhHari: number;
     optKriteria: number;
+    /**
+     * `true` = `moonGeo.longitudeTrue`/`latitudeTrue` berisi nilai geometris (tanpa nutasi Δψ/aberasi), sesuai
+     * Meeus bab 47. Bawaan `false` = identik dengan Dart, yang mengisinya dengan nilai apparent.
+     */
+    koreksiTrue?: boolean;
   }): HisabAwalBulanResult {
     void optKriteria; // CATATAN: parameter tidak dipakai di Dart (kode awalBulanJD dikomentari).
     const mo = new MoonFunction();
@@ -122,9 +128,10 @@ export class HisabAwalBulanService {
     // Data Bulan Geosentris
     // CATATAN: opsi "true"/"apparent" (huruf kecil) tidak cocok dengan "True"/"Appa" di MoonLongitude/MoonLatitude,
     // sehingga longitudeTrue & latitudeTrue sebenarnya bernilai apparent (cabang default) — sama dengan Dart.
-    const moonGeocentricLongitudeTrue = ml.moonGeocentricLongitude(sunsetJD, deltaT, "true");
+    // Opsi `koreksiTrue` memakai "True" agar nilainya geometris.
+    const moonGeocentricLongitudeTrue = ml.moonGeocentricLongitude(sunsetJD, deltaT, koreksiTrue ? "True" : "true");
     const moonGeocentricLongitudeApparent = ml.moonGeocentricLongitude(sunsetJD, deltaT, "apparent");
-    const moonGeocentricLatitudeTrue = mb.moonGeocentricLatitude(sunsetJD, deltaT, "true");
+    const moonGeocentricLatitudeTrue = mb.moonGeocentricLatitude(sunsetJD, deltaT, koreksiTrue ? "True" : "true");
     const moonGeocentricLatitudeApparent = mb.moonGeocentricLatitude(sunsetJD, deltaT, "apparent");
 
     const moonGeocentricRightAscension = mo.moonGeocentricRightAscension(sunsetJD, deltaT);

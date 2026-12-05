@@ -10,6 +10,9 @@ import {MathFunction} from "../math/math-utils";
  * Arah & jarak kiblat (bola, koreksi elipsoid, Vincenty), bayangan kiblat harian,
  * rashdul kiblat (Matahari & Bulan) dan antipoda Ka'bah.
  */
+/** Jari-jari rata-rata Bumi (km), IUGG R₁. */
+export const R_RATA_RATA_KM = 6371.0088;
+
 export class ArahKiblat {
   readonly julianDay = new JulianDay();
   readonly dynamicalTime = new DynamicalTime();
@@ -153,6 +156,14 @@ export class ArahKiblat {
 
     const s = (6378.137 * d) / 57.2957795;
     return s;
+  }
+
+  /**
+   * Jarak ke Ka'bah (km) di bola dengan jari-jari rata-rata Bumi (bawaan IUGG 6.371,0088 km).
+   * `jarakQiblatSpherical` memakai jari-jari ekuator 6.378,137 km sehingga ±0,1% lebih panjang.
+   */
+  jarakQiblatSphericalRataRata(gLon: number, gLat: number, radiusKm = R_RATA_RATA_KM): number {
+    return (this.jarakQiblatSpherical(gLon, gLat) * radiusKm) / 6378.137;
   }
 
   /** Jarak ke Ka'bah (km) dengan koreksi elipsoid (metode Andoyer–Lambert). */

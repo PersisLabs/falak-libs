@@ -45,6 +45,11 @@ export class PrayerMethod {
   static readonly muhammadiyah = new PrayerMethod("Muhammadiyah", -18.0, -18.0);
   static readonly egyptianGeneralAuthority = new PrayerMethod("Egyptian General Authority of Survey", -19.5, -17.5);
   static readonly islamicSocietyNorthAmerica = new PrayerMethod("Islamic Society of North America", -18.0, -18.0);
+  /**
+   * ISNA dengan sudut ketetapannya, Subuh −15° dan Isya −15° (juga dipakai praytimes.org dan Adhan).
+   * Tidak termasuk `predefined`: entri `islamicSocietyNorthAmerica` (−18°/−18°) dipertahankan agar identik dengan Dart.
+   */
+  static readonly islamicSocietyNorthAmerica15 = new PrayerMethod("Islamic Society of North America (15°)", -15.0, -15.0);
   static readonly muslimWorldLeague = new PrayerMethod("Muslim World League", -18.0, -17.0);
   static readonly universityIslamicScienceKarachi = new PrayerMethod(
     "University of Islamic Science, Karachi",

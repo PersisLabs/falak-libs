@@ -3,6 +3,24 @@
 Semua perubahan penting pada `@persislabs/persis-times` dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [0.2.0] - 2026-12-05
+
+Perilaku bawaan **tidak berubah** (tetap identik dengan Dart `persis_times` 1.0.47). Ditambahkan opsi koreksi
+opt-in untuk lima temuan di [#21](https://github.com/PersisLabs/falak-libs/issues/21).
+
+### Ditambahkan
+
+- `DynamicalTime.setModel("koreksi")`: ΔT memakai koefisien Espenak–Meeus NASA yang benar dan observasi IERS
+  1973–2027 (disambung bertahap ke polinomial sampai 2050). Berlaku untuk seluruh library, termasuk kalender,
+  hisab, dan gerhana. Versi Dart salah ketik di empat rentang (1800–1860, 1860–1900, 1900–1920, 1986–2005),
+  sehingga ΔT 1800–1860 bernilai hingga −70.000 detik. Inilah penyebab panjang bulan 28/31/62/−4 hari di
+  1246–1276 H (termasuk kasus 1273 H di semua kriteria). Dengan model koreksi, semua bulan 1–1800 H bernilai
+  29–30 hari. Juga `DynamicalTime.model` dan `deltaTKoreksi(jd)`.
+- `PrayerMethod.islamicSocietyNorthAmerica15`: ISNA dengan sudut ketetapannya, −15°/−15°.
+- Opsi `koreksiTrue` di `HisabAwalBulanService.hitung`: `moonGeo.longitudeTrue`/`latitudeTrue` berisi nilai
+  geometris tanpa nutasi, bukan nilai apparent.
+- `ArahKiblat.jarakQiblatSphericalRataRata(gLon, gLat, radiusKm?)` dan konstanta `R_RATA_RATA_KM` (6.371,0088 km).
+
 ## [0.1.1] - 2026-12-02
 
 ### Diperbaiki
